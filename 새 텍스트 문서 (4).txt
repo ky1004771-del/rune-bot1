@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+KR:wght@600;800&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09060f;--panel:#15101f;--gold:#f2cf7a;--gold2:#b8862e;--tx:#f4eefc;--sub:#9d92bd;--sell:#ff7a45;--urgent:#e8678a;--hold:#7d7699}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 14px 50px;color:var(--tx);font-family:'Noto Sans KR',sans-serif;min-height:100vh;
+background:radial-gradient(ellipse at 50% -10%,#3b2470 0,transparent 55%),radial-gradient(circle at 10% 90%,#2a1240 0,transparent 40%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+background-image:radial-gradient(1.5px 1.5px at 20px 30px,#f2cf7a99,transparent),radial-gradient(1px 1px at 90px 80px,#fff8,transparent),radial-gradient(1.5px 1.5px at 150px 20px,#b9a2ff99,transparent);background-size:180px 120px}
+.wrap{max-width:560px;margin:auto;position:relative}
+.logo{text-align:center;font-family:'Cinzel',serif;font-weight:800;letter-spacing:8px;font-size:13px;color:var(--gold2)}
+h1{font-family:'Noto Serif KR',serif;font-weight:800;font-size:28px;text-align:center;margin:6px 0 2px;
+background:linear-gradient(#fff3c7,#f2cf7a 50%,#b8862e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #f2cf7a55)}
+.tag{text-align:center;color:var(--sub);font-size:13px;margin-bottom:6px}
+.orn{text-align:center;color:var(--gold2);letter-spacing:10px;margin:4px 0 14px;font-size:12px}
+.frame{border:1px solid #4b3a1c;border-radius:16px;padding:3px;background:linear-gradient(145deg,#f2cf7a55,#0000 30%,#0000 70%,#f2cf7a55)}
+.frame>div{background:var(--panel);border-radius:13px;padding:12px}
+textarea{width:100%;height:120px;background:#0d0916;color:var(--tx);border:1px solid #3b2f5e;border-radius:10px;padding:12px;font-size:14px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px #f2cf7a33}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
+label{color:var(--sub);font-size:13px;cursor:pointer}
+button{background:linear-gradient(#fbe3a0,#d9a94a);color:#2a1d05;border:0;border-radius:12px;padding:12px 22px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 4px 18px #d9a94a55}
+.rec{margin:22px 0 8px;border-radius:18px;padding:2px;background:linear-gradient(135deg,#fff3c7,#b8862e,#f2cf7a,#7a561a);box-shadow:0 0 34px #f2cf7a33;animation:fade .6s both}
+.rec>div{background:linear-gradient(170deg,#241a3d,#130d22);border-radius:16px;padding:16px}
+.rec h2{margin:0 0 12px;text-align:center;font-family:'Noto Serif KR',serif;font-size:17px;color:var(--gold);letter-spacing:3px}
+.grp{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed #4b3a7a}
+.grp:first-of-type{border-top:0}
+.gl{min-width:86px;font-weight:900;font-size:14px}
+.sellc{color:var(--sell)}.urgentc{color:var(--urgent)}.holdc{color:var(--hold)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:4px 12px;border-radius:20px;font-weight:700;font-size:14px;background:#2d2350;border:1px solid #4b3a7a}
+.pill.sell{background:#4a2112;border-color:var(--sell);color:#ffc9ad;box-shadow:0 0 12px #ff7a4555}
+.pill.urgent{background:#4a1a2c;border-color:var(--urgent);color:#ffc2d1}
+.card{display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#1c1530,#120d1f);border:1px solid #3b2f5e;border-radius:16px;padding:14px;margin-top:12px;position:relative;overflow:hidden;animation:fade .6s both}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--hold)}
+.card.sell:before{background:var(--sell)}.card.urgent:before{background:var(--urgent)}
+.card.sell{border-color:#a8502b;box-shadow:0 0 26px #ff7a4533;animation:fade .6s both,glow 2.4s ease-in-out infinite}
+.med{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:radial-gradient(#3a2b63,#150f27);border:2px solid var(--gold2)}
+.mid{flex:1;min-width:0}
+.nm{font-family:'Noto Serif KR',serif;font-weight:800;font-size:18px}
+.st{font-size:13px;color:var(--sub);margin-top:2px}.st b{color:var(--tx);font-size:15px}
+.gauge{height:8px;background:#0c0816;border-radius:8px;margin:9px 0 3px;overflow:hidden;border:1px solid #33285a}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,#6a4cff,#f2cf7a)}
+.act{font-size:13px;font-weight:800;margin-top:4px}
+.big{flex:0 0 auto;text-align:center;min-width:92px}
+.big small{display:block;font-size:11px;color:var(--sub);letter-spacing:1px}
+.big strong{display:block;font-family:'Cinzel','Noto Sans KR',serif;font-size:42px;line-height:1;font-weight:900}
+.big .max{font-size:20px}
+.sell .big strong{color:var(--sell);text-shadow:0 0 16px #ff7a4599}
+.urgent .big strong{color:var(--urgent);text-shadow:0 0 14px #e8678a77}
+.hold .big strong{color:#b4adcc}
+.next{text-align:center;margin:-4px 0 14px;font-size:13px;color:var(--sub)}.next b{color:var(--gold)}
+.msg{color:var(--sub);text-align:center;margin-top:18px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes glow{50%{box-shadow:0 0 38px #ff7a4566}}
+</style></head><body><div class="wrap">
+<div class="logo">SIGNIEL</div>
+<h1>✦ 연금술사 룬 시세 ✦</h1>
+<div class="tag">시세를 붙여넣으면 언제 팔지 알려드려요</div>
+<div class="orn">◆ ◇ ◆ ◇ ◆</div>
+<div class="next" id="nx"></div>
+<div class="frame"><div>
+<textarea id="t" onpaste="setTimeout(go,150)" placeholder="여기에 상점알리미 시세를 붙여넣기&#10;[화염저항룬 189~284]&#10;🧪[룬 ㅣ 화염저항] | 233 → 249"></textarea>
+<div class="row"><label><input type="checkbox" id="s" checked> 디스코드로도 보내기</label>
+<button onclick="go()">🔮 분석하기</button></div></div></div>
+<div id="out"></div></div>
+<script>
+const ICON={화염저항:'🔥',호흡:'🫧',신속:'⚡',성급:'💨',힘:'🗡️'};
+const GL={sell:['🔥 지금 팔기','sellc'],urgent:['🚨 급할 때만','urgentc'],hold:['📦 보관','holdc']};
+function tick(){
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  const h=+p.find(x=>x.type==='hour').value%24,m=+p.find(x=>x.type==='minute').value;
+  const nh=(Math.floor(h/3)+1)*3,left=(nh-h)*60-m;
+  document.getElementById('nx').innerHTML='⏳ 다음 시세 갱신 <b>'+(nh%24)+'시</b> · '+Math.floor(left/60)+'시간 '+left%60+'분 후';
+}
+tick();setInterval(tick,30000);
+function go(){
+  const out=document.getElementById('out');out.innerHTML='<div class="msg">룬의 기운을 읽는 중...</div>';
+  google.script.run.withSuccessHandler(r=>{
+    if(!r.ok){out.innerHTML='<div class="msg">'+r.msg+'</div>';return}
+    const rs=r.results.slice().sort((a,b)=>a.toMax-b.toMax);
+    let h='<div class="rec"><div><h2>✦ 오늘의 추천 ✦</h2>';
+    ['sell','urgent','hold'].forEach(lv=>{
+      const l=rs.filter(x=>x.level===lv);
+      h+=`<div class="grp"><div class="gl ${GL[lv][1]}">${GL[lv][0]}</div><div class="pills">${
+        l.length?l.map(x=>`<span class="pill ${lv}">${x.name}</span>`).join(''):'<span class="st">없음</span>'}</div></div>`});
+    h+='</div></div>';
+    h+=rs.map((x,i)=>{
+      const k=x.name.replace(/룬$/,'');
+      const gap=x.toMax<=0?'MAX':'-'+x.toMax;
+      return `<div class="card ${x.level}" style="animation-delay:${i*.08}s">
+      <div class="med">${ICON[k]||'🔮'}</div>
+      <div class="mid"><div class="nm">${x.name}</div>
+        <div class="st">현재가 <b>${x.cur}</b> · 최고가 <b>${x.max}</b></div>
+        <div class="gauge"><i style="width:${x.pct}%"></i></div>
+        <div class="act ${GL[x.level][1]}">${x.emoji} ${x.action}</div></div>
+      <div class="big"><small>최고가까지</small><strong>${gap}</strong></div></div>`}).join('');
+    out.innerHTML=h;
+  }).withFailureHandler(e=>out.innerHTML='<div class="msg">오류: '+e.message+'</div>')
+  .processPaste(document.getElementById('t').value,document.getElementById('s').checked);
+}
+</script></body></html>
